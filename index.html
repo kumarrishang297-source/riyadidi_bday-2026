@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff1f6">
+<title>Happy Birthday, Riya Didi ♡</title>
+<style>
+:root {
+  --pink:#315fbd; --deep:#8f1734; --rose:#b8cafa; --cream:#f8faff;
+  --ink:#26385c; --muted:#687b9e; --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.9) 0 3px, transparent 4px),
+    radial-gradient(circle at 85% 30%, rgba(255,255,255,.8) 0 4px, transparent 5px),
+    linear-gradient(145deg,#f5f7ff,#fff9fa 55%,#e7edff);
+  background-size:80px 80px,110px 110px,auto;
+  overflow-x:hidden;
+}
+button{font:inherit;cursor:pointer}
+.page{display:none; min-height:100vh; padding:30px 18px 46px; animation:appear .65s ease both}
+.page.active{display:flex; align-items:center; justify-content:center}
+.wrap{width:min(940px,100%); margin:auto; text-align:center}
+.eyebrow{color:var(--pink);letter-spacing:.22em;text-transform:uppercase;font-size:.75rem;font-weight:700}
+h1,h2,p{margin-top:0}
+h1{font-family:Georgia,serif;font-weight:500;color:var(--deep);line-height:1.08}
+.hero-title{font-size:clamp(2.8rem,8vw,5.7rem);margin:18px 0 8px}
+.name{font-size:clamp(1.3rem,4vw,2rem);letter-spacing:.13em;color:var(--pink);font-weight:700;margin:18px 0}
+.subtitle{font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:1.15rem}
+.card{background:rgba(255,255,255,.78);border:1px solid rgba(49,95,189,.24);border-radius:30px;padding:clamp(24px,5vw,52px);box-shadow:0 18px 55px rgba(35,61,119,.13);backdrop-filter:blur(8px)}
+.flower{font-size:2rem;letter-spacing:.5rem;color:#315fbd}
+.primary,.secondary{
+  border:0;border-radius:999px;padding:15px 25px;font-weight:700;
+  transition:transform .2s, box-shadow .2s;
+}
+.primary{background:linear-gradient(135deg,#a51f3f,#315fbd);color:white;box-shadow:0 9px 22px rgba(49,95,189,.28)}
+.secondary{background:#fff;color:var(--deep);border:1px solid #c6d4f5}
+.primary:hover,.secondary:hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(35,61,119,.18)}
+.button-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.note{font-size:.88rem;color:var(--muted);margin-top:18px}
+.section-title{font-size:clamp(2.2rem,6vw,3.8rem);margin:12px 0;color:var(--deep);text-shadow:1px 1px 0 rgba(49,95,189,.08)}
+.quote{max-width:760px;margin:22px auto 28px;font:italic clamp(1.2rem,3vw,1.75rem)/1.55 Georgia,serif;color:#8f1734}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:17px;margin:32px 0}
+.photo-card{margin:0;background:#fff;padding:10px 10px 15px;border-radius:18px;box-shadow:0 9px 25px rgba(115,69,88,.12);transform:rotate(var(--tilt,0deg));transition:transform .25s}
+.photo-card:nth-child(odd){--tilt:-1deg} .photo-card:nth-child(even){--tilt:1deg}
+.photo-card:hover{transform:rotate(0) translateY(-4px)}
+.photo-card img{width:100%;height:300px;object-fit:cover;border-radius:12px;display:block}
+.photo-card figcaption{font:italic .95rem Georgia,serif;color:var(--muted);padding:12px 4px 0}
+.letter{max-width:760px;margin:25px auto 0;text-align:left;background:rgba(255,255,255,.8);border:1px solid #c6d4f5;border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 14px 40px rgba(157,91,119,.1);font:1.08rem/1.9 Georgia,serif}
+.letter p{margin:0 0 17px}
+.signature{text-align:right;color:var(--deep);font-style:italic;margin-top:22px!important}
+.music{position:fixed;right:16px;bottom:16px;z-index:5;background:#fff;border:1px solid #c6d4f5;border-radius:999px;padding:11px 15px;color:var(--deep);box-shadow:0 5px 18px #8f173422;font-size:.9rem}
+.footer{color:var(--muted);font-size:.82rem;margin-top:28px}
+.sparkle{position:fixed;pointer-events:none;color:#6f8fd7;opacity:.65;font-size:20px;animation:float 5s ease-in-out infinite}
+.s1{top:12%;left:7%} .s2{top:23%;right:8%;animation-delay:1s} .s3{bottom:17%;left:10%;animation-delay:2s}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-13px) rotate(12deg)}}
+@media(max-width:560px){.page{padding:20px 13px 34px}.photo-card img{height:260px}.music{right:10px;bottom:10px}}
+</style>
+</head>
+<body>
+<span class="sparkle s1">✧</span><span class="sparkle s2">♡</span><span class="sparkle s3">✿</span>
+
+<audio id="birthdayAudio" src="assets/birthday-song.mp3" loop preload="auto"></audio>
+<button class="music" id="musicToggle" type="button" aria-label="Play or pause birthday music">♫ Tap to play music</button>
+
+<main>
+  <section class="page active" id="page1">
+    <div class="wrap">
+      <div class="card">
+        <div class="flower">✿ ♡ ✿</div>
+        <div class="eyebrow">A little celebration for someone special</div>
+        <h1 class="hero-title">Happy Birthday</h1>
+        <h1 style="font-size:clamp(2.6rem,8vw,5rem);margin:0">Riya DIDI ♡</h1>
+        <div class="name">CA DIPASHA KUMARI</div>
+        <p class="subtitle">A beautiful heart, a determined soul, and a sister to be proud of.</p>
+        <div class="button-row">
+          <button class="primary" onclick="goToPage(2, true)">Click for sweet surprise for u ♡</button>
+        </div>
+        <p class="note">A little world made with love, just for you.</p>
+      </div>
+      <div class="footer">Made with lots of love ♡</div>
+    </div>
+  </section>
+
+  <section class="page" id="page2">
+    <div class="wrap">
+      <div class="card">
+        <div class="flower">✿ ✧ ♡</div>
+        <div class="eyebrow">Your hard work deserves to be celebrated</div>
+        <h2 class="section-title">Your journey inspires us!</h2>
+        <p class="quote">“The dedication and hard work it took to become a CA are still an inspiration to everyone around you.”</p>
+        <p style="line-height:1.8;color:var(--muted);max-width:680px;margin:auto">
+          Every achievement has a story behind it — of patience, commitment, courage and countless efforts.
+          Your journey is a reminder that big dreams can become reality when we keep believing and working for them.
+        </p>
+      </div>
+      <h2 class="section-title" style="font-size:2.1rem;margin-top:38px">Little moments, lovely memories ♡</h2>
+      <div class="gallery">
+        <figure class="photo-card"><img src="assets/family-photo-extra.jpeg" alt="A family celebration memory" loading="lazy"><figcaption>A special family memory ♡</figcaption></figure>
+        <figure class="photo-card"><img src="assets/WhatsApp Image 2026-11-30 at 9.21.33 PM.jpeg" alt="A lovely memory of Riya Didi" loading="lazy"><figcaption>One of our favourite memories ♡</figcaption></figure>
+        <figure class="photo-card"><img src="assets/WhatsApp Image 2026-11-30 at 9.21.34 PM.jpeg" alt="A lovely memory of Riya Didi" loading="lazy"><figcaption>One of our favourite memories ♡</figcaption></figure>
+        <figure class="photo-card"><img src="assets/WhatsApp Image 2026-11-30 at 9.21.35 PM (1).jpeg" alt="A lovely memory of Riya Didi" loading="lazy"><figcaption>One of our favourite memories ♡</figcaption></figure>
+        <figure class="photo-card"><img src="assets/WhatsApp Image 2026-11-30 at 9.21.35 PM.jpeg" alt="A lovely memory of Riya Didi" loading="lazy"><figcaption>One of our favourite memories ♡</figcaption></figure>
+        <figure class="photo-card"><img src="assets/WhatsApp Image 2026-11-30 at 9.21.36 PM (1).jpeg" alt="A lovely memory of Riya Didi" loading="lazy"><figcaption>One of our favourite memories ♡</figcaption></figure>
+        <figure class="photo-card"><img src="assets/WhatsApp Image 2026-11-30 at 9.21.36 PM.jpeg" alt="A lovely memory of Riya Didi" loading="lazy"><figcaption>One of our favourite memories ♡</figcaption></figure>
+      </div>
+      <div class="button-row">
+        <button class="secondary" onclick="goToPage(1)">← Back</button>
+        <button class="primary" onclick="goToPage(3)">A small letter for u too 💌</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page3">
+    <div class="wrap">
+      <div class="card">
+        <div class="flower">♡ ✿ ♡</div>
+        <div class="eyebrow">A few words from the heart</div>
+        <h2 class="section-title">Dear Riya Didi,</h2>
+        <div class="letter">
+          <p>Some people inspire others simply by the way they live, and you are one of those people.</p>
+          <p>Your dedication, determination and the hard work behind becoming <strong>CA Dipasha Kumari</strong> are truly admirable. We know that a journey like yours takes patience, discipline, sacrifices and a strong belief in yourself. You kept moving towards your dream, and that itself makes your story so special.</p>
+          <p>You are more than your achievements. You are a wonderful example of strength, responsibility and commitment. The way you stay focused on your goals and give your best is something everyone around you can learn from. You may not always realise it, but you motivate people just by being yourself.</p>
+          <p>For me, you are not only my elder sister, but also someone I look up to with immense respect. I feel proud to call you my Didi. I hope you always remember how talented, capable and inspiring you are.</p>
+          <p>May this new year of your life bring you happiness, peace, good health, exciting opportunities and countless reasons to smile. May you achieve everything your heart wishes for, and may you always keep shining in your own beautiful way.</p>
+          <p><strong>Happy Birthday, Riya Didi!</strong> Keep inspiring us, keep growing, and never stop being the amazing person you are. ♡</p>
+          <p class="signature">With lots of love and respect,<br>Your younger sibling ♡</p>
+        </div>
+        <div class="button-row">
+          <button class="secondary" onclick="goToPage(2)">← Back to memories</button>
+          <button class="primary" onclick="goToPage(1)">Back to beginning ♡</button>
+        </div>
+      </div>
+      <div class="footer">Always proud of you, Didi. ♡</div>
+    </div>
+  </section>
+</main>
+
+<script>
+const audio = document.getElementById('birthdayAudio');
+const musicToggle = document.getElementById('musicToggle');
+let musicStarted = false;
+
+function startMusic() {
+  const playRequest = audio.play();
+  if (playRequest && typeof playRequest.then === 'function') {
+    playRequest.then(() => {
+      musicStarted = true;
+      musicToggle.textContent = '♫ Music: on';
+    }).catch(() => {
+      musicToggle.textContent = '♫ Tap to play music';
+    });
+  } else {
+    musicStarted = true;
+    musicToggle.textContent = '♫ Music: on';
+  }
+}
+musicToggle.addEventListener('click', () => {
+  if (audio.paused) startMusic();
+  else {
+    audio.pause();
+    musicToggle.textContent = '♫ Music: off';
+  }
+});
+function goToPage(number, startSong=false) {
+  if (startSong && !musicStarted) startMusic();
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + number).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
